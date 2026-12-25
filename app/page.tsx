@@ -13,7 +13,7 @@ const skills=[
 ] as const;
 const resources=[
  ["Printable Learning Activities","14_Featured_Children.webp","/activities"],["Healthy Meal Ideas","15_Featured_Family_Meal.webp","/learn/family-home/meals-food"],
- ["Beginner Sewing Guide","16_Featured_Sewing.webp","/skills/sewing#learn"],["Understanding Proverbs 31","17_Featured_Bible.webp","/bible-faith/women-in-scripture#focus-proverbs-31"],
+ ["Beginner Sewing Guide","16_Featured_Sewing.webp","/skills/sewing#learn"],["Understanding Proverbs 31","17_Featured_Bible.webp","/bible-faith/women-in-scripture/proverbs-31"],
 ] as const;
 
 export default function Home(){

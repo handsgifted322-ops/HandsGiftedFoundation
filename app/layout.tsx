@@ -3,6 +3,7 @@ import "./globals.css";
 import "./visual-recovery.css";
 import "./public-areas.css";
 import "./catalog-redesign.css";
+import "./study-navigation.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://handsgiftedfoundation.com"),
