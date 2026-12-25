@@ -82,3 +82,26 @@
  .hg-study-writing-lines{display:block;height:44px;margin:8px 0 12px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 21px,#aaa 21px,#aaa 22px)!important;print-color-adjust:exact}
  .hg-study-extra-lines{height:110px}.hg-study-print-notes{display:block}.hg-study-questions li{break-inside:avoid}.hg-study-choice{padding:4px 0}.hg-study-quiz input{appearance:none;border:1px solid #555;border-radius:50%}
 }
+
+/* Main focus navigation: each focus opens a guided reading in its own area. */
+.hg-study-area-card{gap:0}.hg-study-area-title{display:block}.hg-study-area-title h3{font-size:1.25rem}
+.hg-study-area-title:hover h3{text-decoration:underline;text-underline-offset:4px}
+.hg-study-area-card h4{font-size:.78rem;color:#674d36;margin:20px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.hg-focus-card-list{list-style:none;margin:0 0 14px;padding:0}
+.hg-focus-card-list li{border-top:1px solid #e9ddce}
+.hg-focus-card-list a{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:10px 0;color:var(--plum);font-size:.91rem;line-height:1.4}
+.hg-focus-card-list a:hover{text-decoration:underline}.hg-focus-card-list a span{flex-shrink:0;color:#815311}
+.hg-study-area-open{display:block;margin-top:auto;padding:10px 12px;text-align:center;background:var(--plum);color:#fff;border-radius:8px;font-weight:700;font-size:.86rem}
+.hg-study-area-card a:focus-visible{outline:3px solid #946724;outline-offset:3px}
+.hg-focus-index-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:16px 0 0}
+.hg-focus-index-grid a{display:grid;grid-template-columns:1fr auto;gap:5px 10px;border:1px solid #d8c6a5;padding:14px;border-radius:9px;background:#fffaf3}
+.hg-focus-index-grid a:hover{border-color:#815311;background:#f5edf7}
+.hg-focus-index-grid strong{color:var(--plum);font-size:1rem;grid-column:1}
+.hg-focus-index-grid a>span:not(.hg-focus-link-arrow){font-size:.8rem;grid-column:1;color:#5b505e}
+.hg-focus-link-arrow{grid-column:2;grid-row:1/3;align-self:center;color:#815311}
+.hg-focus-lesson{scroll-margin-top:87px;position:relative}
+.hg-focus-lesson:target{border-color:#9a701d;box-shadow:0 0 0 2px #e5cc91}
+.hg-focus-back{display:inline-block;margin-top:15px;font-size:.88rem;color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+.hg-focus-overview-title{margin:38px 0 20px;border-top:1px solid #d8c6a5;padding-top:22px}.hg-focus-overview-title h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 8px;color:var(--plum)}.hg-focus-overview-title p{margin:0;color:#4d4450;line-height:1.6}
+@media(max-width:750px){.hg-focus-index-grid{grid-template-columns:1fr}.hg-focus-card-list a{padding:12px 0}}
+@media print{.hg-focus-index,.hg-focus-back{display:none!important}.hg-focus-lesson{break-before:auto}.hg-focus-overview-title{break-before:page;margin-top:0}.hg-focus-lesson:target{box-shadow:none!important}}
