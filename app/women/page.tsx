@@ -2,6 +2,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 
 import { audiences, studyHref } from "../../lib/audienceStudies";
+import { studyUnits } from "../../lib/studyUnits";
 const paths=audiences.women.topics;
 const starts=[
  ["My Faith","/bible-faith"],["My Home","/family-home"],["My Family","/family-home"],
@@ -17,7 +18,7 @@ export default function WomenPage(){
 
   <section id="choose" className="hg-clean-section hg-women-page">
    <div className="hg-clean-heading"><h2>What would you like to work on today?</h2><span>Choose one path.</span></div>
-   <div className="hg-women-grid">{paths.map(([slug,title,description])=><a className="hg-women-card hg-women-link-card" href={studyHref("women",slug)} key={slug}><h3>{title}</h3><p>{description}</p><strong>Open study →</strong></a>)}</div>
+   <div className="hg-women-grid">{paths.map(([slug,title,description])=><a className="hg-women-card hg-women-link-card" href={studyHref("women",slug)} key={slug}><h3>{title}</h3><p>{description}</p><strong>{studyUnits["women/"+slug]?.length??0} lessons · Open study →</strong></a>)}</div>
   </section>
 
   <section id="start" className="hg-women-start">
