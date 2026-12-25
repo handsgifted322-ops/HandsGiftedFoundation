@@ -18,10 +18,35 @@ const resources=[
 
 export default function Home(){
  return <main className="hg-clean-home"><SiteHeader/>
-  <section id="start-here" className="hg-art hg-hero-art" aria-label="Hands Gifted — Discover the Gift. Build the Skill." />
+  <section id="start-here" className="hg-home-intro" aria-labelledby="hg-home-title">
+   <div className="hg-home-intro-copy">
+    <p className="hg-home-kicker">Discover the gift. Build the skill.</p>
+    <h1 id="hg-home-title">Building stronger families from the inside out.</h1>
+    <p>Faith-centered practical education and household resources to help women and families build order, confidence and skills for everyday life.</p>
+    <div className="hg-home-actions">
+     <a className="hg-home-primary" href="#explore">Explore Hands Gifted</a>
+     <a className="hg-home-secondary" href="/contact">Connect with us</a>
+    </div>
+   </div>
+   <div className="hg-art hg-hero-art" aria-hidden="true"/>
+  </section>
 
   <section id="explore" className="hg-clean-audiences" aria-label="Explore Hands Gifted">
    {audiences.map(([id,label,file])=><a key={id} id={id} href={id==="women"?"/women":id==="children"?"/children":id==="family"?"/family-home":"/bible-faith"} aria-label={"Explore "+label} className="hg-art hg-audience-art" style={{backgroundImage:`url('/images/hands-gifted/${file}')`}} />)}
+  </section>
+
+  <section id="mission" className="hg-home-purpose" aria-labelledby="hg-home-mission">
+   <div>
+    <h2 id="hg-home-mission">Our mission</h2>
+    <p>Hands Gifted Foundation exists to help, connect, equip, teach and empower women, children and families through biblical wisdom, practical education, household stewardship and meaningful community connection.</p>
+   </div>
+   <div>
+    <h2>Our vision</h2>
+    <p>We envision families growing in faith, stability and self-reliance, with the skills, confidence and support to build a lasting legacy for future generations.</p>
+   </div>
+   <ul className="hg-home-values" aria-label="Our approach">
+    {["Help","Connect","Equip","Teach","Empower"].map((value)=><li key={value}>{value}</li>)}
+   </ul>
   </section>
 
   <section id="skills" className="hg-clean-section">
@@ -37,6 +62,17 @@ export default function Home(){
   </section>
 
   <section id="biblical-foundation" className="hg-art hg-bible-art" aria-label="A Biblical Foundation for Everyday Life"/>
+  <section id="founder" className="hg-home-founder" aria-labelledby="hg-home-founder-title">
+   <div>
+    <p className="hg-home-kicker">Founder &amp; CEO</p>
+    <h2 id="hg-home-founder-title">Meet Princess Zahara</h2>
+   </div>
+   <div>
+    <p>Princess Zahara founded Hands Gifted Foundation with a purpose: to help women and families build stronger homes through faith, wisdom, diligence and practical skills.</p>
+    <p>Her vision is to make everyday learning meaningful, connect families with helpful resources and encourage generational growth. Hands Gifted begins with the home and the gifts we can develop and use in service to others.</p>
+    <a className="hg-home-secondary" href="/contact">Connect with Hands Gifted</a>
+   </div>
+  </section>
   <section id="women-content" className="hg-anchor"/>
   <section id="children-content" className="hg-anchor"/><section id="family-content" className="hg-anchor"/><section id="faith-content" className="hg-anchor"/><section id="skills-content" className="hg-anchor"/><section id="resources-content" className="hg-anchor"/>
   <SiteFooter/>
