@@ -1,17 +1,11 @@
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 
-const paths=[
- ["Faith & Womanhood","Build wisdom, character, stewardship, and everyday faith.","Explore Bible & Faith","/bible-faith"],
- ["Skills of the Hands","Learn useful skills including sewing, cooking, hair care, gardening, clothing care, home care, crafts, and making.","Explore practical skills","/#skills"],
- ["Home & Family","Strengthen routines, meals, organization, family care, and the everyday work of the home.","Strengthen home life","/family-home"],
- ["Develop My Gifts","Recognize your interests and abilities, choose something to strengthen, and take a practical next step.","Start developing","/women#develop"],
- ["Learn Something New","Find beginner-friendly guides, learning materials, tutorials, and practical resources.","Browse resources","/#resources"],
- ["Start Where I Am","Not sure where to begin? Choose the part of life that needs attention now and take one manageable step.","Choose where to start","/women#start"]
-] as const;
+import { audiences, studyHref } from "../../lib/audienceStudies";
+const paths=audiences.women.topics;
 const starts=[
  ["My Faith","/bible-faith"],["My Home","/family-home"],["My Family","/family-home"],
- ["My Skills","/#skills"],["My Personal Growth","#develop"]
+ ["My Skills","/skills"],["My Personal Growth",studyHref("women","develop-gifts")]
 ] as const;
 
 export default function WomenPage(){
@@ -23,7 +17,7 @@ export default function WomenPage(){
 
   <section id="choose" className="hg-clean-section hg-women-page">
    <div className="hg-clean-heading"><h2>What would you like to work on today?</h2><span>Choose one path.</span></div>
-   <div className="hg-women-grid">{paths.map(([title,description,label,href])=><a className="hg-women-card hg-women-link-card" href={href} key={title}><h3>{title}</h3><p>{description}</p><strong>{label} →</strong></a>)}</div>
+   <div className="hg-women-grid">{paths.map(([slug,title,description])=><a className="hg-women-card hg-women-link-card" href={studyHref("women",slug)} key={slug}><h3>{title}</h3><p>{description}</p><strong>Open study →</strong></a>)}</div>
   </section>
 
   <section id="start" className="hg-women-start">

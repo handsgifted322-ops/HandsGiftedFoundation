@@ -6,14 +6,14 @@ const audiences=[
  ["family","Family & Home","04_Family_and_Home.webp"],["faith","Bible & Faith","05_Bible_and_Faith.webp"],
 ] as const;
 const skills=[
- ["Sewing & Mending","06_Sewing_and_Mending.webp"],["Cooking & Food Preparation","07_Cooking_and_Food.webp"],
- ["Hair & Braiding","08_Hair_and_Braiding.webp"],["Gardening & Growing Food","09_Gardening.webp"],
- ["Clothing Care","10_Clothing_Care.webp"],["Home Care & Household Management","11_Home_Care.webp"],
- ["Crafts & Making","12_Crafts_and_Making.webp"],["Creative & Other Skills","13_Creative_Skills.webp"],
+ ["Sewing & Mending","06_Sewing_and_Mending.webp","/skills/sewing#learn"],["Cooking & Food Preparation","07_Cooking_and_Food.webp","/skills/cooking#learn"],
+ ["Hair & Braiding","08_Hair_and_Braiding.webp","/skills/braiding#learn"],["Gardening & Growing Food","09_Gardening.webp","/skills/gardening#learn"],
+ ["Clothing Care","10_Clothing_Care.webp","/learn/children/life-skills"],["Home Care & Household Management","11_Home_Care.webp","/learn/family-home/home-care"],
+ ["Crafts & Making","12_Crafts_and_Making.webp","/learn/children/creativity-gifts"],["Creative & Other Skills","13_Creative_Skills.webp","/learn/women/develop-gifts"],
 ] as const;
 const resources=[
- ["Printable Learning Activities","14_Featured_Children.webp"],["Healthy Meal Ideas","15_Featured_Family_Meal.webp"],
- ["Beginner Sewing Guide","16_Featured_Sewing.webp"],["Understanding Proverbs 31","17_Featured_Bible.webp"],
+ ["Printable Learning Activities","14_Featured_Children.webp","/activities"],["Healthy Meal Ideas","15_Featured_Family_Meal.webp","/learn/family-home/meals-food"],
+ ["Beginner Sewing Guide","16_Featured_Sewing.webp","/skills/sewing#learn"],["Understanding Proverbs 31","17_Featured_Bible.webp","/bible-faith/women-in-scripture#focus-proverbs-31"],
 ] as const;
 
 export default function Home(){
@@ -51,17 +51,17 @@ export default function Home(){
 
   <section id="skills" className="hg-clean-section">
    <div className="hg-clean-heading"><h2>Skills of the Hands</h2><span>Practical skills for everyday life.</span></div>
-   <div className="hg-clean-skills">{skills.map(([label,file])=><a key={label} href="#skills-content" className="hg-clean-skill"><div className="hg-art" style={{backgroundImage:`url('/images/hands-gifted/${file}')`}}/><span>{label}</span></a>)}</div>
+   <div className="hg-clean-skills">{skills.map(([label,file,href])=><a key={label} href={href} className="hg-clean-skill"><div className="hg-art" style={{backgroundImage:`url('/images/hands-gifted/${file}')`}}/><span>{label}</span></a>)}</div>
   </section>
 
   <section id="resources" className="hg-clean-feature">
    <div className="hg-clean-resources"><div className="hg-clean-heading"><h2>Featured Resources</h2><span>Practical help for real life.</span></div>
-    <div className="hg-clean-resource-grid">{resources.map(([label,file])=><a key={label} href="#resources-content" className="hg-clean-resource"><div className="hg-art" style={{backgroundImage:`url('/images/hands-gifted/${file}')`}}/><span>{label}</span></a>)}</div>
+    <div className="hg-clean-resource-grid">{resources.map(([label,file,href])=><a key={label} href={href} className="hg-clean-resource"><div className="hg-art" style={{backgroundImage:`url('/images/hands-gifted/${file}')`}}/><span>{label}</span></a>)}</div>
    </div>
-   <a id="children-learning" href="#children-content" aria-label="Children and Learning" className="hg-art hg-children-art"/>
+   <a id="children-learning" href="/children" aria-label="Children and Learning" className="hg-art hg-children-art"/>
   </section>
 
-  <section id="biblical-foundation" className="hg-art hg-bible-art" aria-label="A Biblical Foundation for Everyday Life"/>
+  <a id="biblical-foundation" href="/bible-faith/biblical-foundation" className="hg-art hg-bible-art" aria-label="Study a Biblical Foundation for Everyday Life"/>
   <section id="founder" className="hg-home-founder" aria-labelledby="hg-home-founder-title">
    <div>
     <p className="hg-home-kicker">Founder &amp; CEO</p>
