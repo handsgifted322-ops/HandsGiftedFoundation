@@ -14,3 +14,71 @@
 /* Primary visitor pathways */
 .hg-path-hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:390px;background:#f4e8f5}.hg-path-hero>div:first-child{padding:clamp(34px,6vw,78px);align-self:center}.hg-path-hero h1{color:var(--plum);font-size:clamp(2rem,4vw,3.7rem);line-height:1.04;margin:0 0 16px;max-width:760px}.hg-path-hero p{max-width:650px;line-height:1.65;color:#4d4450}.hg-path-image{min-height:300px;background-position:center;background-size:cover;background-repeat:no-repeat}.hg-children-path .hg-path-image{background-image:url('/images/hands-gifted/03_For_Children.webp')}.hg-family-path .hg-path-image{background-image:url('/images/hands-gifted/04_Family_and_Home.webp')}.hg-faith-path .hg-path-image{background-image:url('/images/hands-gifted/05_Bible_and_Faith.webp')}.hg-path-body{padding:clamp(30px,5vw,65px)}.hg-path-body .hg-women-card{display:flex;flex-direction:column}.hg-path-body .hg-women-card strong{margin-top:auto;padding-top:16px;color:var(--plum);font-size:.82rem}.hg-path-callout{padding:clamp(28px,5vw,55px);background:#efe3f2;text-align:center}.hg-path-callout h2{color:var(--plum);margin:0 auto 10px;max-width:820px}.hg-path-callout p{max-width:760px;margin:0 auto;line-height:1.6;color:#4d4450}
 @media(max-width:800px){.hg-path-hero{grid-template-columns:1fr}.hg-path-image{order:-1;min-height:240px}.hg-path-hero>div:first-child{padding:28px 20px}.hg-path-body,.hg-path-callout{padding:28px 16px}}
+
+/* Homepage mission, vision and founder introduction — public-facing only. */
+.hg-home-intro{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);background:#fffaf3;border-bottom:1px solid #eadbc8}
+.hg-home-intro-copy{align-self:center;padding:clamp(28px,4.5vw,70px)}
+.hg-home-kicker{margin:0 0 12px;color:#815311;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.hg-home-intro h1{font-size:clamp(2.25rem,4.4vw,4.4rem);line-height:1.04;letter-spacing:-.025em;color:var(--plum);margin:0 0 20px}
+.hg-home-intro-copy>p:not(.hg-home-kicker),.hg-home-purpose p,.hg-home-founder p:not(.hg-home-kicker){font-size:1.02rem;color:#4d4450;line-height:1.65;margin:0 0 18px}
+.hg-home-intro .hg-hero-art{aspect-ratio:auto;min-height:400px;background-size:cover;background-position:center}
+.hg-home-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.hg-home-primary,.hg-home-secondary{display:inline-block;font-size:.9rem;font-weight:700;padding:12px 18px;border-radius:999px;line-height:1.3}
+.hg-home-primary{background:var(--plum);color:#fff;border:1px solid var(--plum)}
+.hg-home-secondary{color:var(--plum);border:1px solid #ad8854;background:#fffaf3}
+.hg-home-primary:hover,.hg-home-secondary:hover{box-shadow:0 3px 10px rgba(59,18,75,.15)}
+.hg-home-primary:focus-visible,.hg-home-secondary:focus-visible{outline:3px solid #815311;outline-offset:3px}
+.hg-home-purpose,.hg-home-founder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding:clamp(30px,5vw,64px) clamp(20px,6vw,84px);scroll-margin-top:80px}
+.hg-home-purpose{background:#fffaf3;border-bottom:1px solid #eadbc8}
+.hg-home-purpose h2,.hg-home-founder h2{font-size:clamp(1.65rem,3vw,2.65rem);color:var(--plum);margin:0 0 12px;line-height:1.1}
+.hg-home-purpose p,.hg-home-founder p:not(.hg-home-kicker){max-width:650px}
+.hg-home-values{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;margin:0;padding:0}
+.hg-home-values li{border:1px solid #d8c6a5;background:#fffdf8;border-radius:999px;color:var(--plum);padding:10px 22px;font:700 .9rem Georgia,serif}
+.hg-home-founder{background:#f1e4f3;align-items:start}
+.site-header.hg-clean-header .brand-logo{object-fit:contain;background:white;flex-shrink:0}
+@media(max-width:800px){.hg-home-intro{grid-template-columns:1fr}.hg-home-intro-copy{padding:32px 20px}.hg-home-intro .hg-hero-art{min-height:0;aspect-ratio:1920/880;background-size:contain}.hg-home-purpose,.hg-home-founder{grid-template-columns:1fr;gap:20px;padding:28px 20px}.hg-home-values{justify-content:flex-start;gap:8px}.hg-home-values li{padding:8px 14px}}
+
+/* Bible & Faith study pathways and print-friendly guides. */
+.hg-study-card:focus-visible,.hg-study-page a:focus-visible,.hg-study-page button:focus-visible,.hg-study-page input:focus-visible{outline:3px solid #946724;outline-offset:3px}
+.hg-study-hero{padding:clamp(28px,5vw,64px) clamp(20px,7vw,96px);background:#f2e7f5;border-bottom:1px solid #d8c6a5}
+.hg-study-breadcrumb{display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;margin-bottom:22px;color:#4d4450}
+.hg-study-breadcrumb a,.hg-study-back{text-decoration:underline;text-underline-offset:3px;color:var(--plum)}
+.hg-study-hero h1{margin:0 0 12px;color:var(--plum);font-size:clamp(2.25rem,5vw,4rem);line-height:1.1}
+.hg-study-hero>p{max-width:760px;margin:0 0 22px;color:#4d4450;font-size:1.1rem;line-height:1.6}
+.hg-study-actions,.hg-study-quiz-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hg-study-page button{font-family:inherit;cursor:pointer}.hg-study-page button:disabled{opacity:.5;cursor:not-allowed}
+.hg-study-content{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,48px)}
+.hg-study-part{padding:clamp(18px,3.4vw,32px);margin:0 0 20px;border:1px solid #d8c6a5;background:#fffdf8;border-radius:14px;scroll-margin-top:86px}
+.hg-study-part h2,.hg-study-next h2,.hg-study-print-notes h2{margin:0 0 12px;color:var(--plum);font-size:clamp(1.5rem,3vw,2rem)}
+.hg-study-part h3{color:var(--plum);font-size:1.15rem;margin:18px 0 8px}
+.hg-study-part p,.hg-study-part li,.hg-study-print-notes p{line-height:1.65;color:#4d4450}
+.hg-study-part p{margin:0 0 12px}.hg-study-part p:last-child{margin-bottom:0}
+.hg-study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.hg-study-note{min-width:0;padding:16px;background:#fffaf3;border:1px solid #eadbc8;border-radius:9px}
+.hg-study-note h3{margin:0 0 10px}
+.hg-study-note blockquote{margin:0 0 12px;padding:0 0 0 12px;border-left:3px solid #c99018;font:1.03rem/1.55 Georgia,serif;color:#3b124b}
+.hg-study-apocrypha{background:#f6edf8}.hg-study-muted{font-size:.85rem;color:#5b505e}
+.hg-study-precepts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:18px 0}
+.hg-study-precepts li{padding:8px 12px;background:#f4e8f5;border-radius:8px;font-weight:700;color:var(--plum)}
+.hg-study-steps,.hg-study-questions{padding-left:23px}.hg-study-steps li,.hg-study-questions li{margin:0 0 12px}
+.hg-study-question{min-width:0;margin:20px 0;border:1px solid #dfd3c5;border-radius:10px;padding:14px 16px}
+.hg-study-question legend{font-weight:700;color:var(--plum);padding:0 6px;line-height:1.45}
+.hg-study-choice{display:flex;align-items:flex-start;gap:10px;margin:6px 0;padding:10px;border-radius:8px;cursor:pointer;color:#302735;line-height:1.4}
+.hg-study-choice:hover,.hg-study-choice:focus-within{background:#f4e8f5}
+.hg-study-choice input{accent-color:var(--plum);width:18px;height:18px;flex:0 0 18px;margin:2px 0 0}
+.hg-study-feedback{padding:10px 12px;border-radius:8px;margin-top:10px!important}
+.hg-study-correct{background:#e6f2e9;color:#17542d!important}.hg-study-incorrect{background:#fff0d9;color:#6b4410!important}
+.hg-study-score{font-weight:700;color:var(--plum)!important;margin-top:16px!important}.hg-study-quiz-actions+div{margin-top:12px}
+.hg-study-next{padding:12px 0 24px}.hg-study-next>div{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.hg-study-next>div a{padding:12px 16px;border-radius:8px;border:1px solid #d8c6a5;color:var(--plum);font-weight:700;background:#fffdf8}
+.hg-study-writing-lines,.hg-study-print-notes{display:none}
+@media(max-width:750px){.hg-study-grid{grid-template-columns:1fr}.hg-study-content{padding:16px}.hg-study-part{padding:18px}.hg-study-hero{padding:24px 18px}.hg-study-next>div{display:grid}}
+@media print{
+ .hg-study-page,.hg-study-page *{color:#000!important;box-shadow:none!important;text-shadow:none!important;background:transparent!important}
+ .hg-study-page .site-header,.hg-study-page .hg-clean-footer,.hg-study-actions,.hg-study-breadcrumb,.hg-study-next,.hg-study-quiz-actions,.hg-study-feedback,.hg-study-quiz [role="status"]{display:none!important}
+ .hg-study-page{overflow:visible!important}.hg-study-hero,.hg-study-content{max-width:none;margin:0;padding:8px 0;border:none}.hg-study-hero h1{font-size:24pt}
+ .hg-study-part{padding:10px 0;margin:0 0 12px;border:none;border-radius:0}.hg-study-part h2,.hg-study-part h3{break-after:avoid}
+ .hg-study-grid{display:block}.hg-study-note{padding:8px 0;border:none;break-inside:avoid}.hg-study-question{break-inside:avoid;margin:12px 0}.hg-study-precepts{display:block;padding-left:20px;list-style:disc}.hg-study-precepts li{padding:0}
+ .hg-study-writing-lines{display:block;height:44px;margin:8px 0 12px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 21px,#aaa 21px,#aaa 22px)!important;print-color-adjust:exact}
+ .hg-study-extra-lines{height:110px}.hg-study-print-notes{display:block}.hg-study-questions li{break-inside:avoid}.hg-study-choice{padding:4px 0}.hg-study-quiz input{appearance:none;border:1px solid #555;border-radius:50%}
+}
