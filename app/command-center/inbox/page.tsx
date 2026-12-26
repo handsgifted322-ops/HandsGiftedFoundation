@@ -1,3 +1,4 @@
+import {Disclosure} from "../_components/Disclosure";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 import {AreaTools} from "../_components/AreaTools";
 import { CommandCenterShell, normalizeContext } from "../_components/CommandCenterShell";
@@ -21,7 +22,7 @@ export default async function InboxPage({searchParams}:{searchParams:Promise<{co
   <div className={styles.pageTitle}><div className={styles.eyebrow}>Capture → classify → route → execute</div><h1>{communication?"Communication Hub":"Inbox & Triage"}</h1><p>{communication?"Saved messages, callbacks, follow-ups and approvals. This is not a live email inbox.":"Capture and route open work."}</p></div>
   {communication?<AreaTools links={[["Waiting for replies","/command-center/waiting"],["Approvals","/command-center/approvals"]]}/>:null}
  {error||related?.error?<p role="alert">Some saved records could not be loaded.</p>:null}
- <form id="capture" action={captureWork} className={styles.capturePanel}>
+ <Disclosure title="Capture a message or task" id="capture" name="inbox-tools" printExpand={false}><form action={captureWork} className={styles.capturePanel}>
     <label htmlFor="capture-title">What needs attention?</label>
     <textarea id="capture-title" name="title" required maxLength={240} placeholder="Example: Confirm rent payment posted and save the receipt."/>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:10,marginTop:12}}>
@@ -33,7 +34,7 @@ export default async function InboxPage({searchParams}:{searchParams:Promise<{co
       <label>Due date<input name="due_at" type="date" style={fieldStyle}/></label>
     </div>
     <div className={styles.buttonRow}><button className={styles.button} type="submit">Save & Route</button><button className={styles.button+" "+styles.buttonSecondary} type="reset">Clear</button></div>
-  </form>
-  <section className={styles.section} style={{marginTop:14}}><div className={styles.sectionHeader}><h2>Open work</h2><span className={styles.count}>{rows.length}</span></div>{rows.length?rows.map(r=><div className={styles.row} key={r.id}><span className={styles.severity+" "+(r.priority==="urgent"?styles.critical:r.priority==="high"?styles.attention:styles.neutral)}/><div className={styles.rowMain}><div className={styles.rowReason}>{r.status.replaceAll("_"," ")}</div><div className={styles.rowTitle}>{r.title}</div><div className={styles.rowMeta}><span>{r.priority??"normal"}</span><span>{r.due_at?new Date(r.due_at).toLocaleDateString():"Needs routing"}</span></div></div><a className={styles.primaryAction+" "+styles.secondaryAction} href="/command-center/operations">Triage</a></div>):<div className={styles.empty}>Inbox clear. New captures will appear here.</div>}</section>
+  </form></Disclosure>
+  <Disclosure title="Open work" meta={String(rows.length)} name="inbox-tools">{rows.length?rows.map(r=><div className={styles.row} key={r.id}><span className={styles.severity+" "+(r.priority==="urgent"?styles.critical:r.priority==="high"?styles.attention:styles.neutral)}/><div className={styles.rowMain}><div className={styles.rowReason}>{r.status.replaceAll("_"," ")}</div><div className={styles.rowTitle}>{r.title}</div><div className={styles.rowMeta}><span>{r.priority??"normal"}</span><span>{r.due_at?new Date(r.due_at).toLocaleDateString():"Needs routing"}</span></div></div><a className={styles.primaryAction+" "+styles.secondaryAction} href="/command-center/operations">Triage</a></div>):<div className={styles.empty}>Inbox clear. New captures will appear here.</div>}</Disclosure>
  </CommandCenterShell>
 }

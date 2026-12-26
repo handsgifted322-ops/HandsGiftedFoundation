@@ -34,6 +34,6 @@ const directDestinations:Record<string,string>={
 };
 export const areaHref=(id:string)=>directDestinations[id]??cc+"/areas/"+id;
 export function isFaithRoutine(r:{routine_name?:string|null;instruction?:string|null}) {
- return /\b(prayer|pray|scripture|bible|sabbath|spiritual|devotional|worship)\b/i.test(r.routine_name??"");
+ return /\b(prayer|pray|scripture|bible|sabbath|spiritual|devotional|worship|quiet time|most high|iuic)\b/i.test(r.routine_name??"");
 }
 export function isWebsiteProject(name:string) {return /\b(website|web site|web development|domain|vercel|github|web app|deployment)\b/i.test(name)}

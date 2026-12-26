@@ -1,3 +1,4 @@
+import {Disclosure} from "../_components/Disclosure";
 import { CommandCenterShell } from "../_components/CommandCenterShell";
 import shellTheme from "../command-center.module.css";
 import type { Metadata } from "next";
@@ -79,7 +80,7 @@ export default async function SopResourceCenterPage() {
       <section className="inner-hero">
         <span>PRIVATE · COMMAND CENTER RESOURCE</span>
         <h1>SOP Resource Center</h1>
-        <p>The Command Center manages the standards. The Dashboard surfaces what needs attention. Family Academy teaches approved, age-appropriate versions from the same operating source.</p>
+        <p>Choose a saved household procedure.</p>
         <div className="hero-actions">
           <a className="button gold" href="/family/academy/resources">Open Academy Resource View</a>
           <a className="button" href="/command-center/resources">Resources & Media</a>
@@ -94,19 +95,14 @@ export default async function SopResourceCenterPage() {
           </div>
         ) : (
           <>
-            <div className="detail-grid">
+            <Disclosure title="Connected procedure records" meta={String(sops.length)} name="sop-groups"><div className="detail-grid">
               <article><span>LIVE SOP RECORDS</span><h3>{sops.length}</h3><p>Active procedures currently stored in the production family database.</p></article>
               <article><span>HOUSEHOLD ZONES</span><h3>{zones.length}</h3><p>Operational areas available for SOP-to-zone mapping.</p></article>
               <article><span>ACADEMY READY</span><h3>{childReady}</h3><p>SOPs with age-adapted guidance available for family learning.</p></article>
               <article><span>SAFETY GUIDANCE</span><h3>{safetyReady}</h3><p>Live SOPs carrying explicit safety notes.</p></article>
-            </div>
-
-            <div className="section-heading left" style={{ marginTop: 48 }}>
-              <span>Parent SOP governance</span>
-              <h2>One source of truth, multiple views.</h2>
-              <p>The parent SOP governs how procedures are created, linked, reviewed, corrected and improved. The live database is the execution layer; broader Version 2 source material should be imported only after each SOP is verified and mapped.</p>
-            </div>
-            <div className="detail-grid" style={{ marginTop: 24 }}>
+            </div></Disclosure>
+            <Disclosure title="How procedures work" name="sop-groups">
+            <div className="detail-grid">
               <article>
                 <span>PARENT SOP</span>
                 <h3>SOP FOR CREATING SOP&apos;S</h3>
@@ -127,28 +123,21 @@ export default async function SopResourceCenterPage() {
                 <h3>Teach from approved procedures</h3>
                 <p>Children receive active, age-appropriate SOP guidance without exposing parent-only operations or private administrative records.</p>
               </article>
-            </div>
-
-            <div className="section-heading left" style={{ marginTop: 48 }}>
-              <span>Clickable master index · live records</span>
-              <h2>Open a procedure</h2>
-              <p>This index intentionally shows what is actually stored in the production database rather than labeling unimported source material as live.</p>
-            </div>
+            </div></Disclosure>
+            <Disclosure title="Open a procedure" meta={String(sops.length)} name="sop-groups">
             {sops.length === 0 ? (
               <div className="access-note"><strong>No active SOP records are currently visible.</strong></div>
             ) : (
-              <div className="detail-grid" style={{ marginTop: 24 }}>
+              <div>
                 {sops.map((sop) => (
-                  <article key={sop.id}>
-                    <span>{sop.zone_id ? zoneById.get(sop.zone_id) ?? "HOUSEHOLD SOP" : "HOUSEHOLD SOP"}</span>
-                    <h3>{sop.title}</h3>
+                  <Disclosure key={sop.id} title={sop.title} meta={stepCount(sop.steps)+" steps"} name="sop-guides">
                     <p><strong>{stepCount(sop.steps)}</strong> procedure steps · {sop.age_versions ? "age-adapted" : "adult/standard view"}{sop.safety_notes ? " · safety guidance" : ""}</p>
                     {sop.scripture_reference ? <p><strong>Scripture:</strong> {sop.scripture_reference}</p> : null}
                     <a className="button" href={`/command-center/sops/${sop.id}`}>Open SOP</a>
-                  </article>
+                  </Disclosure>
                 ))}
               </div>
-            )}
+            )}</Disclosure>
           </>
         )}
       </section>

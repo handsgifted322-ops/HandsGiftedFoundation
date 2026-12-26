@@ -1,3 +1,4 @@
+import {Disclosure} from "../_components/Disclosure";
 import {AreaTools} from "../_components/AreaTools";
 import { CommandCenterShell } from "../_components/CommandCenterShell";
 import shellTheme from "../command-center.module.css";
@@ -96,26 +97,24 @@ export default async function HouseholdControlPage() {
           <div className="access-note"><strong>ACCESS DENIED</strong><p>This account is not authorized to manage the household.</p></div>
         ) : (
           <>
-            <h2>Current household assignments</h2>
+            <Disclosure title="Current household assignments" meta={String(ordered.length)} name="home-tools">
 
-            <div className="detail-grid" style={{ marginTop: 32 }}>
+            <div>
               {ordered.map((rotation) => {
                 const member = memberById.get(rotation.current_member_id);
                 const zone = zoneById.get(rotation.zone_id);
                 return (
-                  <article key={rotation.id}>
-                    <span>{zone?.name ?? "Household chore"}</span>
-                    <h3>{member?.display_name ?? "Unassigned"}</h3>
+                  <Disclosure key={rotation.id} title={zone?.name??"Household chore"} meta={member?.display_name??"Unassigned"} name="chore-rotations">
                     <p><strong>Cycle:</strong> {rotation.hold_weeks} week{rotation.hold_weeks === 1 ? "" : "s"} · next review {rotation.next_rotation_on}</p>
                     <p><strong>Reminders:</strong> {rotation.reminder_count} · <strong>Extension:</strong> {rotation.extension_weeks} extra week{rotation.extension_weeks === 1 ? "" : "s"}</p>
                     {rotation.behavior_review ? <p><strong>Behavior review:</strong> {rotation.behavior_review}</p> : null}
                     {rotation.extension_reason ? <p><strong>Extension reason:</strong> {rotation.extension_reason}</p> : null}
                     {zone?.daily_standard ? <p><strong>Daily standard:</strong> {zone.daily_standard}</p> : null}
                     {zone?.age_guidance ? <p><strong>Age guidance:</strong> {zone.age_guidance}</p> : null}
-                  </article>
+                  </Disclosure>
                 );
               })}
-            </div>
+            </div></Disclosure>
           </>
         )}
       </section>

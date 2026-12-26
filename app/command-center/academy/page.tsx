@@ -213,7 +213,7 @@ export default async function AcademyManagementPage() {
           </div>
         ) : (
           <>
-            <div className="detail-grid">
+            <Disclosure title="Academy connected records" meta={String(cards.length)} name="academy-head"><div className="detail-grid">
               {cards.map(([label, table]) => (
                 <article key={table}>
                   <span>{label}</span>
@@ -222,19 +222,8 @@ export default async function AcademyManagementPage() {
                   {table === "household_sops" ? <a className="button" href="/command-center/sops">Open SOP Resource Center</a> : null}
                 </article>
               ))}
-            </div>
-
-            <div className="access-note" style={{ marginTop: 32 }}>
-              <strong>One SOP source, two experiences.</strong>
-              <p>The Command Center manages the live procedure. Family Academy reads the same approved SOP and presents age-appropriate practical-life guidance. Assignment completion and parent verification stay in the household system.</p>
-            </div>
-
-            <div className="section-heading left" style={{ marginTop: 48 }}>
-              <span>School → Academy Bridge</span>
-              <h2>School tells us what each child needs. Family Academy reinforces it at home.</h2>
-              <p>Verified grades, assignments, teacher feedback, pacing information, interventions, testing notices, and school contacts are connected to each child. Missing information stays marked for verification instead of being guessed.</p>
-            </div>
-
+            </div></Disclosure>
+            <Disclosure title="Children’s learning & school support" meta={String(children.length)} name="academy-head">
             <div>
               {children.map((child) => {
                 const childRecords = schoolRecords.filter((record) => record.household_member_id === child.id && record.record_type !== "school_profile_historical");
@@ -287,17 +276,8 @@ export default async function AcademyManagementPage() {
                   </Disclosure>
                 );
               })}
-            </div>
-
-            <div className="access-note">
-              <strong>Private by design.</strong>
-              <p>School details and child-specific learning remain behind authenticated parent/staff access. The public Academy page only explains the program; it does not expose student records.</p>
-            </div>
-
-            <div className="section-heading left" style={{ marginTop: 48 }}>
-              <span>Recent assignment work</span>
-              <h2>Assignments and parent review</h2>
-            </div>
+            </div></Disclosure>
+            <Disclosure title="Assignments and parent review" meta={String(assignments.length)} name="academy-head">
             <div>
               {assignments.length === 0 ? (
                 <article>
@@ -310,7 +290,7 @@ export default async function AcademyManagementPage() {
                   {assignment.parent_feedback ? <p><strong>Parent feedback:</strong> {assignment.parent_feedback}</p> : null}
                 </Disclosure>
               ))}
-            </div>
+            </div></Disclosure>
           </>
         )}
       </section>

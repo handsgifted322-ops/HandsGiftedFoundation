@@ -1,3 +1,4 @@
+import {Disclosure} from "../_components/Disclosure";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
@@ -146,49 +147,18 @@ export default async function SystemHealthPage({
     url: process.env.VERCEL_URL ?? "unknown",
   };
 
-  const rightRail = (
-    <div className={styles.railStack}>
-      <div className={shell.detailCard}>
-        <h3>C.H.E.X. standard</h3>
-        <p>
-          CODE → BUILD → PREVIEW → AUTH → DATA → UI → PRODUCTION → READBACK.
-          A screen is not marked working from a build alone.
-        </p>
-      </div>
-      <div className={shell.detailCard}>
-        <h3>Decision boundary</h3>
-        <p>
-          The developer agent can diagnose, branch, patch and verify. High-impact
-          business, privacy and release decisions remain human-approved.
-        </p>
-      </div>
-      <div className={shell.detailCard}>
-        <h3>Developer work item</h3>
-        <p>
-          GitHub issue #24 tracks the Web Developer Agent, domain verification,
-          smoke tests, accessibility checks and release safeguards.
-        </p>
-      </div>
-    </div>
-  );
-
   return (
     <CommandCenterShell
       active="system-health"
       context={context}
-      rightRail={rightRail}
     >
       <div className={shell.pageTitle}>
         <div className={shell.eyebrow}>Reality C.H.E.X. · Website QA</div>
         <h1>Live Website Health</h1>
-        <p>
-          The private verification control room for Hands Gifted. It separates
-          proven checks from assumptions and keeps website changes tied to
-          evidence.
-        </p>
+        <p>Choose a system check or connected record.</p>
       </div>
 
-      <section className={styles.overview}>
+      <Disclosure title="Latest verification" meta={latest?titleCase(latest.status):"No run"} name="health-controls"><section className={styles.overview}>
         <article className={styles.heroCard}>
           <div>
             <span className={styles.label}>Latest verification</span>
@@ -228,9 +198,9 @@ export default async function SystemHealthPage({
             <small>Human approval still open</small>
           </article>
         </div>
-      </section>
+      </section></Disclosure>
 
-      <section className={styles.panel}>
+      <Disclosure title="Authoritative production stack" name="health-controls"><section className={styles.panel}>
         <div className={styles.panelHeader}>
           <div>
             <span className={styles.label}>Source of truth</span>
@@ -246,9 +216,9 @@ export default async function SystemHealthPage({
           <div><span>Deployment</span><strong className={styles.mono}>{latest?.deployment_id ?? "Not recorded"}</strong></div>
           <div><span>Canonical domain</span><strong>{latest?.canonical_domain ?? "Not recorded"}</strong></div>
         </div>
-      </section>
+      </section></Disclosure>
 
-      <section className={styles.panel}>
+      <Disclosure title="Verification checks" meta={String(checks.length)} name="health-controls"><section className={styles.panel}>
         <div className={styles.panelHeader}>
           <div>
             <span className={styles.label}>Evidence</span>
@@ -274,9 +244,9 @@ export default async function SystemHealthPage({
             <div className={styles.empty}>No detailed verification evidence has been recorded.</div>
           )}
         </div>
-      </section>
+      </section></Disclosure>
 
-      <section className={styles.twoColumn}>
+      <Disclosure title="Connected system records & runtime" name="health-controls"><section className={styles.twoColumn}>
         <article className={styles.panel}>
           <div className={styles.panelHeader}>
             <div>
@@ -306,9 +276,9 @@ export default async function SystemHealthPage({
             <div><dt>Verification runs</dt><dd>{runs.length}</dd></div>
           </dl>
         </article>
-      </section>
+      </section></Disclosure>
 
-      <section className={styles.panel}>
+      <Disclosure title="Next technical actions" meta={String(attentionItems.length)} name="health-controls"><section className={styles.panel}>
         <div className={styles.panelHeader}>
           <div>
             <span className={styles.label}>Developer queue</span>
@@ -334,9 +304,9 @@ export default async function SystemHealthPage({
         ) : (
           <div className={styles.empty}>No attention items in the latest verification.</div>
         )}
-      </section>
+      </section></Disclosure>
 
-      <section className={styles.panel}>
+      <Disclosure title="Recent verification runs" meta={String(runs.length)} name="health-controls"><section className={styles.panel}>
         <div className={styles.panelHeader}>
           <div>
             <span className={styles.label}>History</span>
@@ -355,15 +325,15 @@ export default async function SystemHealthPage({
             </div>
           ))}
         </div>
-      </section>
+      </section></Disclosure>
 
-      <div className={styles.footerNote}>
+      <Disclosure title="Verification & release rules" name="health-controls"><div className={styles.footerNote}>
         <strong>Reality C.H.E.X. rule:</strong> a successful deployment is evidence,
         not proof. Production is considered verified only when the relevant
         user flow, data path and access boundary have been checked.
         {" "}
         <Link href="/command-center/decisions">Open HXOS Decision Center</Link>
-      </div>
+      </div></Disclosure>
     </CommandCenterShell>
   );
 }

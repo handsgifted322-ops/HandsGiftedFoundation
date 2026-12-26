@@ -33,7 +33,7 @@ export default async function FamilyStabilityPage({searchParams}:{searchParams:P
  return <CommandCenterShell active="area" context={context}>
   <div className={styles.pageTitle}><div className={styles.eyebrow}>Family case-management layer</div><h1>Family Stability</h1><p>Current housing, transport, assistance and household needs.</p></div>
   <AreaTools links={[["Family calendar","/command-center/calendar?context=family"],["Follow-ups","/command-center/waiting"],["Historical records","/command-center/family-history"]]}/>
-  {groups.map((g,index)=>{const items=tasks.filter(t=>bucket(t.title)===g);return <Disclosure key={g} title={g} icon="◆" meta={String(items.length)} name="stability-groups" open={index===0}>
+  {groups.map((g,index)=>{const items=tasks.filter(t=>bucket(t.title)===g);return <Disclosure key={g} title={g} icon="◆" meta={String(items.length)} name="stability-groups">
   {items.length?items.map(t=><Disclosure key={t.id} title={t.title} meta={t.priority??"normal"} name={"stability-"+g}><p>{t.status.replaceAll("_"," ")} · {t.due_at?"Due "+new Date(t.due_at).toLocaleDateString():"No due date"}</p></Disclosure>):<p>No open cases in this category.</p>}
   </Disclosure>})}
   <Disclosure title="Household needs" icon="📦" meta={String(needs.length)} name="stability-groups">

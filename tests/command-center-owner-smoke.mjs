@@ -20,8 +20,8 @@ const data={
  tasks:[{id:'old-rent',title:'Fixture former rent',description:'Historical amount retained',status:'archived',priority:'high',due_at:'2026-09-01T12:00:00Z'}],
  household_needs:[{id:'old-need',title:'[Historical — not a current bill] Fixture former utility',category:'housing',description:'Historical amount retained',status:'submitted',priority:'high',needed_by:'2026-09-01'}],
  organization_members:[{organization_id:org,role:'owner'}],
- household_members:[{id:'child-1',display_name:'Fixture Child',household_role:'child',age_group:'school'},{id:'parent-1',display_name:'Fixture Parent',household_role:'parent',age_group:'adult'}],
- household_routines:[{id:'r1',routine_name:'Fixture Sabbath prayer',instruction:'Read and reflect',start_time:'08:00'},{id:'r2',routine_name:'Fixture laundry',instruction:'Fold clothes',start_time:'12:00'}],
+ household_members:[{id:'child-1',display_name:'Fixture Child',household_role:'child',age_group:'school'},{id:'parent-1',display_name:'Fixture Parent',household_role:'parent',age_group:'adult',organization_id:org}],
+ household_routines:[{id:'r1',routine_name:'Fixture Sabbath prayer',instruction:'Read and reflect',start_time:'08:00'},{id:'r2',routine_name:'Fixture laundry',instruction:'Fold clothes',start_time:'12:00'},{id:'r3',routine_name:'Spiritual Scripture Study • Shots of Real-Life Inspiration 01 — A New Beginning',instruction:'Fixture study content: Isaiah 43:18–19'}],
  household_inventory:[{id:'i1',item_name:'Fixture cereal',status:'low',quantity:1,unit:'box',storage_location:'pantry',category:'food'},{id:'i2',item_name:'Fixture spoiled produce',status:'replace',quantity:0,unit:'head',storage_location:'refrigerator',category:'food'}],
  kitchen_shopping_trips:[{id:tripId,store:'Fixture Market',shopping_date:'2026-12-26',status:'planned'}],
  kitchen_shopping_items:[{id:itemId,trip_id:tripId,item_name:'Fixture shopping item',status:'planned',target_quantity:1,unit:'pack',notes:'Fixture planned-only item'}],
@@ -40,9 +40,9 @@ const mock=createServer((req,res)=>{
  if(u.pathname==='/auth/v1/user'){res.end(JSON.stringify(owner));return}
  if(!u.pathname.startsWith('/rest/v1/')){res.statusCode=404;res.end('{}');return}
  const table=u.pathname.split('/').pop();
- hits.push([table,table==='kitchen_shopping_items'?u.searchParams.get('trip_id'):u.searchParams.get('organization_id')]);
+ hits.push([table,table==='kitchen_shopping_items'?u.searchParams.get('trip_id'):table==='household_members'&&u.searchParams.get('user_id')==='eq.'+owner.id?'owner-member-lookup':u.searchParams.get('organization_id')]);
  let rows=data[table]??[];
- if(table!=='organization_members'&&!(table==='school_records'&&u.searchParams.get('household_member_id')==='in.(child-1)')&&!(table==='kitchen_shopping_items'&&u.searchParams.get('trip_id')==='eq.'+tripId)&&u.searchParams.get('organization_id')!=='eq.'+org) {res.statusCode=400;res.end(JSON.stringify({message:'Missing fixture tenant scope'}));return}
+ if(table!=='organization_members'&&!(table==='household_members'&&u.searchParams.get('user_id')==='eq.'+owner.id)&&!(table==='school_records'&&u.searchParams.get('household_member_id')==='in.(child-1)')&&!(table==='kitchen_shopping_items'&&u.searchParams.get('trip_id')==='eq.'+tripId)&&u.searchParams.get('organization_id')!=='eq.'+org) {res.statusCode=400;res.end(JSON.stringify({message:'Missing fixture tenant scope'}));return}
  if(table==='school_records'&&u.searchParams.get('record_type')==='eq.school_profile_historical')rows=[];
  if(table==='household_members'&&u.searchParams.has('user_id'))rows=rows.filter(r=>r.household_role==='parent');
  if(table==='household_members'&&u.searchParams.get('household_role')==='eq.child')rows=rows.filter(r=>r.household_role==='child');
@@ -84,7 +84,7 @@ try{
  assert.ok((await get('/command-center/kitchen?view=routine')).includes('Fixture labeled meal prep'));
  assert.ok((await get('/command-center/kitchen?view=meals')).includes('Fixture weekday lunch'));
  assert.ok(!(await get('/command-center/kitchen?view=shopping',false)).includes('Fixture shopping item'));
- assert.ok(hits.every(([table,scope])=>table==='organization_members'||table==='school_records'||(table==='kitchen_shopping_items'&&scope==='eq.'+tripId)||scope==='eq.'+org));
+ assert.ok(hits.every(([table,scope])=>table==='organization_members'||table==='school_records'||(table==='household_members'&&scope==='owner-member-lookup')||(table==='kitchen_shopping_items'&&scope==='eq.'+tripId)||scope==='eq.'+org));
  if(process.env.VISUAL_CHECK==="1"){
   const {chromium}=await import("playwright-core");
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
@@ -101,17 +101,18 @@ try{
      await page.getByRole("heading",{name:a.title,exact:true}).waitFor();
      assert.ok(await page.getByText("HANDS GIFTED",{exact:true}).isVisible());
      assert.ok(await page.getByRole("link",{name:"Back to My Day",exact:false}).isVisible());
-     if(a.id==="kitchen"){await page.getByText("Fixture spoiled produce",{exact:true}).waitFor();assert.ok(await page.getByRole("link",{name:"Shopping list",exact:true}).isVisible());}
-     if(a.id==="children")await page.getByText("Sample Elementary",{exact:false}).first().waitFor();
-     if(a.id==="spiritual")await page.getByText("Fixture Sabbath prayer",{exact:true}).waitFor();
-     if(a.id==="home")await page.getByText("Kitchen reset",{exact:false}).first().waitFor();
+     if(a.id==="kitchen"){assert.equal(await page.getByText("Fixture spoiled produce",{exact:true}).isVisible(),false);await page.locator('details[name="inventory-storage"] > summary').filter({hasText:"Refrigerator"}).click();await page.getByText("Fixture spoiled produce",{exact:true}).waitFor();assert.ok(await page.getByRole("link",{name:"Shopping list",exact:true}).isVisible());}
+     if(a.id==="children"){assert.equal(await page.getByText("Sample Elementary",{exact:false}).first().isVisible(),false);await page.locator("#child-child-1 > summary").click();await page.getByText("Sample Elementary",{exact:false}).first().waitFor();}
+     if(a.id==="spiritual"){assert.equal(await page.getByText("Fixture study content:",{exact:false}).isVisible(),false);await page.locator('details[name="faith-sections"] > summary').filter({hasText:"Shots of Real-Life Inspiration"}).click();await page.locator('details[name="inspiration-lessons"] > summary').click();await page.getByText("Fixture study content:",{exact:false}).waitFor();}
+     if(a.id==="home"){await page.locator('details[name="home-tools"] > summary').click();await page.getByText("Kitchen reset",{exact:true}).first().waitFor();}
      const width=await page.evaluate(()=>document.documentElement.scrollWidth);
      assert.ok(width<=device.width+2,device.name+" overflow on "+a.title+" "+width);
      if(["children","spiritual","kitchen"].includes(a.id))await page.screenshot({path:"/tmp/hg-"+device.name+"-"+a.id+".png",fullPage:true});
     }
     await page.goto("http://127.0.0.1:3017/command-center/school");
     const child=page.locator('#child-child-1');
-    assert.equal(await child.evaluate(el=>el.open),true);
+    assert.equal(await child.evaluate(el=>el.open),false);
+    await child.locator(":scope > summary").click();
     await page.getByText("Sample Elementary",{exact:false}).first().waitFor();
     await child.locator(":scope > summary").click();assert.equal(await child.evaluate(el=>el.open),false);
     await page.evaluate(()=>window.dispatchEvent(new Event("beforeprint")));assert.equal(await child.evaluate(el=>el.open),true);
@@ -123,22 +124,22 @@ try{
     const pantry=page.locator('details[name="inventory-storage"] > summary').filter({hasText:/^📦Pantry/});
     await pantry.click(); await page.getByText("Fixture cereal",{exact:true}).waitFor();
     const item=page.locator("#i1"); await item.locator(':scope > summary').click();assert.ok(await item.getByRole("button",{name:"Save count"}).isVisible());
-    await page.getByRole("link",{name:"Shopping list",exact:true}).click();await page.waitForURL("**/command-center/kitchen?view=shopping");await page.getByText("Fixture shopping item",{exact:true}).waitFor();
+    await page.getByRole("link",{name:"Shopping list",exact:true}).click();await page.waitForURL("**/command-center/kitchen?view=shopping");await page.locator("#shopping-trip > summary").click();await page.getByText("Fixture shopping item",{exact:true}).waitFor();
     await page.getByRole("button",{name:"Check Fixture shopping item",exact:true}).click();await page.getByRole("button",{name:"Uncheck Fixture shopping item",exact:true}).waitFor();assert.equal(data.kitchen_shopping_items[0].status,"in_cart");
     await page.reload();await page.getByRole("button",{name:"Uncheck Fixture shopping item",exact:true}).waitFor();await page.getByRole("button",{name:"Uncheck Fixture shopping item",exact:true}).click();await page.getByRole("button",{name:"Check Fixture shopping item",exact:true}).waitFor();assert.equal(data.kitchen_shopping_items[0].status,"planned");
     await page.screenshot({path:"/tmp/hg-"+device.name+"-shopping.png",fullPage:true});
-    await page.getByRole("link",{name:"Prep & care",exact:true}).click();await page.getByText("Fixture labeled meal prep",{exact:true}).waitFor();
+    await page.getByRole("link",{name:"Prep & care",exact:true}).click();await page.locator('details[name="care-plans"] > summary').first().click();await page.getByText("Fixture labeled meal prep",{exact:true}).waitFor();
     await page.screenshot({path:"/tmp/hg-"+device.name+"-inventory.png",fullPage:true});
     await page.goto("http://127.0.0.1:3017/command-center/household");
-    await page.getByText("Kitchen reset",{exact:false}).first().waitFor();
+    await page.locator('details[name="home-tools"] > summary').click();await page.getByText("Kitchen reset",{exact:true}).first().waitFor();
     await page.screenshot({path:"/tmp/hg-"+device.name+"-chores.png",fullPage:true});
-    for(const path of ["/command-center/school","/command-center/checklists","/command-center/household","/command-center/academy","/command-center/kitchen?view=stock","/command-center/routines?focus=faith","/command-center/projects?focus=website","/command-center/content"]){
+    for(const path of ["/command-center/school","/command-center/checklists","/command-center/household","/command-center/academy","/command-center/kitchen?view=stock","/command-center/routines?focus=faith","/command-center/projects?focus=website","/command-center/content","/family/academy/resources"]){
      await page.goto("http://127.0.0.1:3017"+path);
      assert.ok(await page.getByText("HANDS GIFTED",{exact:true}).isVisible(),path);
      assert.ok(await page.getByRole("link",{name:"Back to My Day",exact:false}).isVisible(),path);
      assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=device.width+2,device.name+" overflow "+path);
     }
-    await ctx.close();
+    await page.goto("http://127.0.0.1:3017/family/academy/resources");await page.locator('details[name="resource-groups"] > summary').filter({hasText:"practical-life guides"}).click();await page.locator('details[name="resource-guides"] > summary').first().click();await page.getByText("Fixture labeled meal prep",{exact:true}).waitFor();await ctx.close();
    }
   }finally{await browser.close()}
   console.log("Mobile and desktop visual navigation checks; screenshots saved locally.")

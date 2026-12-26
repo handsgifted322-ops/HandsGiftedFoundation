@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "../../../../components/SiteHeader";
-import { SiteFooter } from "../../../../components/SiteFooter";
+import {CommandCenterShell} from "../../../command-center/_components/CommandCenterShell";
+import {Disclosure} from "../../../command-center/_components/Disclosure";
+import {AreaTools} from "../../../command-center/_components/AreaTools";
+import styles from "../../../command-center/command-center.module.css";
 import { createSupabaseServerClient } from "../../../../lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -82,33 +84,25 @@ export default async function AcademySopResourcesPage() {
   const isAdult = householdRole === "parent" || householdRole === "adult";
   const ageKey = audienceKey(ageGroup);
 
-  return <main><SiteHeader/>
-    <section className="inner-hero"><span>PRIVATE · FAMILY ACADEMY RESOURCE SHELF</span><h1>Practical Life SOP Library</h1><p>Approved household procedures become practical-life learning resources here. The same live SOP is presented at the responsibility level appropriate for the signed-in family member.</p><div className="hero-actions"><a className="button gold" href="/family/academy/world">Return to Academy World</a><a className="button" href="/family/dashboard">My Family Dashboard</a></div></section>
-    <section className="section">
-      {state !== "ready" ? <div className="access-note"><strong>{state === "signed_out" ? "SIGN IN REQUIRED" : state === "unlinked" ? "ACCOUNT NOT LINKED" : "PARTIAL — Supabase runtime unavailable"}</strong><p>No private household SOPs are shown without an authenticated, linked family account.</p></div> : <>
-        <div className="section-heading left no-margin"><span>{isAdult ? "Adult / parent view" : `${ageGroup.replaceAll("_"," ")} learner view`}</span><h2>{learnerName}&apos;s practical-life resources</h2><p>Use these guides to learn the standard before or during an assigned household responsibility. Completion and parent verification remain in the Family Dashboard and Command Center.</p></div>
-        <div className="detail-grid" style={{marginTop:32}}>
-          <article><span>AVAILABLE RESOURCES</span><h3>{sops.length}</h3><p>Active SOPs currently approved for authenticated family-member reading.</p></article>
-          <article><span>LEARNING MODEL</span><h3>Learn → Practice → Verify</h3><p>The Academy teaches the procedure; the household system records the actual responsibility and Mom Check.</p></article>
-          <article><span>SAFETY</span><h3>Stop & ask</h3><p>Safety notes override the task. Children should stop and get an adult when a procedure says adult help is required.</p></article>
-          <article><span>ONE SOURCE</span><h3>No duplicate SOPs</h3><p>Academy resources read from the same active SOP records used by the household system.</p></article>
-        </div>
-
-        <div className="detail-grid" style={{marginTop:40}}>{sops.map((sop)=>{
+  return <CommandCenterShell active="area" context="family">
+    <div className={styles.pageTitle}><h1>Practical Life Resource Library</h1><p>Choose a guide to read and practice.</p></div>
+    <AreaTools links={[["Academy World","/family/academy/world"],["Family dashboard","/family/dashboard"]]}/>
+    {state !== "ready" ? <section className={styles.access}><h1>{state === "signed_out" ? "Sign in required" : state === "unlinked" ? "Account not linked" : "Resources unavailable"}</h1><p>No private procedures are shown without a linked family account.</p></section> : <>
+        <Disclosure title="How to use the library" meta={isAdult?"Parent":"Learner"} name="resource-groups"><p>Learn → practice → verify. Follow safety instructions and ask an adult for help. Completion and parent verification remain in the family dashboard.</p></Disclosure>
+        <Disclosure title={learnerName+"'s practical-life guides"} meta={sops.length+" guides"} name="resource-groups">
+{sops.map((sop)=>{
           const ages = asMap(sop.age_versions);
           const ageGuidance = isAdult ? null : ages[ageKey];
           const rules = Array.isArray(ages.rules) ? ages.rules.filter((item): item is string => typeof item === "string") : [];
           const steps = Array.isArray(sop.steps) ? (sop.steps as Step[]) : [];
-          return <article key={sop.id}>
-            <span>{sop.zone_id ? zoneById.get(sop.zone_id) ?? "PRACTICAL LIFE" : "PRACTICAL LIFE"}</span>
-            <h3>{sop.title}</h3>
+          return <Disclosure key={sop.id} title={sop.title} meta={sop.zone_id ? zoneById.get(sop.zone_id) : undefined} name="resource-guides">
             {!isAdult && typeof ageGuidance === "string" ? <p><strong>Your level:</strong> {ageGuidance}</p> : null}
             {sop.safety_notes ? <p><strong>Safety:</strong> {sop.safety_notes}</p> : null}
             {sop.scripture_reference ? <p><strong>Scripture:</strong> {sop.scripture_reference}</p> : null}
             {rules.length ? <div><strong>Rules</strong><ul>{rules.map((rule)=><li key={rule}>{rule}</li>)}</ul></div> : null}
             <div><strong>Steps</strong><ol>{steps.map((step,index)=><li key={`${sop.id}-${step.step ?? index}`}>{step.instruction ?? `Step ${index + 1}`}</li>)}</ol></div>
-          </article>;
-        })}</div>
+          </Disclosure>;
+        })}</Disclosure>
       </>}
-    </section><SiteFooter/></main>;
+    </CommandCenterShell>;
 }
