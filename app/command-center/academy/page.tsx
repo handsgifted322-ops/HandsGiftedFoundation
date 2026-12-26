@@ -1,6 +1,7 @@
+import {Disclosure} from "../_components/Disclosure";
+import { CommandCenterShell } from "../_components/CommandCenterShell";
+import shellTheme from "../command-center.module.css";
 import type { Metadata } from "next";
-import { SiteHeader } from "../../../components/SiteHeader";
-import { SiteFooter } from "../../../components/SiteFooter";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -189,14 +190,16 @@ export default async function AcademyManagementPage() {
   ];
 
   return (
-    <main>
-      <SiteHeader />
+    <CommandCenterShell active="area"><div className={shellTheme.legacy}>
+
       <section className="inner-hero">
         <span>Command Center · Academy</span>
-        <h1>Family Academy Management</h1>
+        <h1>Family Academy</h1>
         <p>Create curriculum, assign learning, review progress, respond to help requests, and connect each child&apos;s real school and practical-life needs to private Family Academy support.</p>
         <div className="hero-actions">
           <a className="button gold" href="/family/academy/world">Enter Academy World</a>
+          <a className="button" href="/command-center/assignments">Assignments and progress</a>
+          <a className="button" href="/command-center/school">School schedules</a>
           <a className="button" href="/command-center/sops">Manage SOP Resources</a>
           <a className="button" href="/family/academy/resources">Preview Family SOP Resources</a>
           <a className="button" href="/command-center/operations">System Operations</a>
@@ -206,7 +209,7 @@ export default async function AcademyManagementPage() {
       <section className="section">
         {state !== "ready" ? (
           <div className="access-note">
-            <strong>{state === "signed_out" ? "AUTH REQUIRED" : state === "denied" ? "ACCESS DENIED" : "PARTIAL — Supabase runtime unavailable"}</strong>
+            <strong>{state === "signed_out" ? "Sign in required" : state === "denied" ? "ACCESS DENIED" : "PARTIAL — Supabase runtime unavailable"}</strong>
           </div>
         ) : (
           <>
@@ -232,9 +235,9 @@ export default async function AcademyManagementPage() {
               <p>Verified grades, assignments, teacher feedback, pacing information, interventions, testing notices, and school contacts are connected to each child. Missing information stays marked for verification instead of being guessed.</p>
             </div>
 
-            <div className="detail-grid">
+            <div>
               {children.map((child) => {
-                const childRecords = schoolRecords.filter((record) => record.household_member_id === child.id);
+                const childRecords = schoolRecords.filter((record) => record.household_member_id === child.id && record.record_type !== "school_profile_historical");
                 const profile = childRecords.find((record) => record.record_type === "school_profile");
                 const academicPerformance = childRecords.find((record) => record.record_type === "academic_performance");
                 const profileMeta = asMap(profile?.source_metadata);
@@ -251,9 +254,8 @@ export default async function AcademyManagementPage() {
                 const schoolName = profile?.school_name ?? childRecords.find((record) => record.school_name)?.school_name ?? "School not yet linked";
 
                 return (
-                  <article key={child.id}>
-                    <span>{grade ? `${grade} grade` : String(child.age_group ?? "child").replaceAll("_", " ")}</span>
-                    <h3>{child.display_name}</h3>
+                  <Disclosure key={child.id} title={child.display_name} icon="🎒" meta={String(childSchoolAssignments.length)+" assignments"} name="academy-children">
+                    <p>{grade ? `${grade} grade` : String(child.age_group ?? "child").replaceAll("_", " ")}</p>
                     <p><strong>School:</strong> {schoolName}</p>
                     {currentSupport ? <p><strong>Current school support:</strong> {currentSupport}</p> : null}
                     {priorities.length > 0 ? <p><strong>Academy priorities:</strong> {priorities.join(" · ")}</p> : null}
@@ -282,7 +284,7 @@ export default async function AcademyManagementPage() {
                     {childSchoolAssignments.slice(0, 3).map((assignment) => (
                       <p key={assignment.id}>• {assignment.title} — {String(assignment.status).replaceAll("_", " ")}</p>
                     ))}
-                  </article>
+                  </Disclosure>
                 );
               })}
             </div>
@@ -296,25 +298,23 @@ export default async function AcademyManagementPage() {
               <span>Recent assignment work</span>
               <h2>Assignments and parent review</h2>
             </div>
-            <div className="detail-grid">
+            <div>
               {assignments.length === 0 ? (
                 <article>
                   <h3>No Academy assignments yet</h3>
                   <p>The curriculum structure exists, but no visible assignments are currently stored for this organization.</p>
                 </article>
               ) : assignments.map((assignment) => (
-                <article key={assignment.id}>
-                  <span>{String(assignment.status).replaceAll("_", " ")}</span>
-                  <h3>{assignment.title}</h3>
+                <Disclosure key={assignment.id} title={assignment.title} meta={String(assignment.status).replaceAll("_", " ")} name="academy-assignments">
                   <p><strong>Priority:</strong> {assignment.priority ?? "—"} · <strong>Due:</strong> {assignment.due_at ?? "No due date"}</p>
                   {assignment.parent_feedback ? <p><strong>Parent feedback:</strong> {assignment.parent_feedback}</p> : null}
-                </article>
+                </Disclosure>
               ))}
             </div>
           </>
         )}
       </section>
-      <SiteFooter />
-    </main>
+
+    </div></CommandCenterShell>
   );
 }

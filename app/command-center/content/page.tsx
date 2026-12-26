@@ -1,6 +1,6 @@
+import { CommandCenterShell } from "../_components/CommandCenterShell";
+import shellTheme from "../command-center.module.css";
 import type { Metadata } from "next";
-import { SiteHeader } from "../../../components/SiteHeader";
-import { SiteFooter } from "../../../components/SiteFooter";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 import { createContentItem } from "./actions";
 
@@ -46,8 +46,8 @@ export default async function CommandCenterContentPage() {
   }
 
   return (
-    <main>
-      <SiteHeader />
+    <CommandCenterShell active="area" areaBack="/command-center/areas/ceo"><div className={shellTheme.legacy}>
+
       <section className="inner-hero">
         <span>Command Center · Website & Academy</span>
         <h1>Content Management</h1>
@@ -136,7 +136,7 @@ export default async function CommandCenterContentPage() {
           </div>
         )}
       </section>
-      <SiteFooter />
-    </main>
+
+    </div></CommandCenterShell>
   );
 }

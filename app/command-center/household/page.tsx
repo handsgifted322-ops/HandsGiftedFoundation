@@ -1,6 +1,7 @@
+import {AreaTools} from "../_components/AreaTools";
+import { CommandCenterShell } from "../_components/CommandCenterShell";
+import shellTheme from "../command-center.module.css";
 import type { Metadata } from "next";
-import { SiteHeader } from "../../../components/SiteHeader";
-import { SiteFooter } from "../../../components/SiteFooter";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -77,28 +78,25 @@ export default async function HouseholdControlPage() {
   const ordered = [...rotations].sort((a, b) => (zoneById.get(a.zone_id)?.name ?? "").localeCompare(zoneById.get(b.zone_id)?.name ?? ""));
 
   return (
-    <main>
-      <SiteHeader />
+    <CommandCenterShell active="area"><div className={shellTheme.legacy}>
+
       <section className="inner-hero">
         <span>Command Center · Private Household</span>
-        <h1>Weekly Chore Control</h1>
-        <p>Review the current owner of every household zone, the one-week cycle, reminders, behavior review, and any parent-approved extension before the chore rotates to the next child.</p>
+        <h1>Home Management</h1>
+        <p>Weekly chores, assigned household zones, cleaning and laundry.</p>
       </section>
 
       <section className="section">
+        <AreaTools links={[["Daily cleaning checklist","/command-center/checklists#household-reset"],["Saved procedures","/command-center/sops"],["Household routines","/command-center/routines"],["Kitchen reset","/command-center/kitchen"]]}/>
         {state === "config" ? (
           <div className="access-note"><strong>PARTIAL — Supabase runtime configuration is unavailable.</strong></div>
         ) : state === "signed_out" ? (
-          <div className="access-note"><strong>AUTH REQUIRED</strong><p>Household records stay hidden until an authorized parent or administrator is signed in.</p></div>
+          <div className="access-note"><strong>Sign in required</strong><p>Household records stay hidden until an authorized parent or administrator is signed in.</p></div>
         ) : state === "denied" ? (
           <div className="access-note"><strong>ACCESS DENIED</strong><p>This account is not authorized to manage the household.</p></div>
         ) : (
           <>
-            <div className="section-heading left no-margin">
-              <span>Parent review model</span>
-              <h2>One week by default. Extension only after review.</h2>
-              <p>Normal result: rotate. Extension: one additional week when repeated reminders, incomplete work, poor follow-through, or behavior connected to the responsibility requires more practice. A second extra week remains a parent decision.</p>
-            </div>
+            <h2>Current household assignments</h2>
 
             <div className="detail-grid" style={{ marginTop: 32 }}>
               {ordered.map((rotation) => {
@@ -121,7 +119,7 @@ export default async function HouseholdControlPage() {
           </>
         )}
       </section>
-      <SiteFooter />
-    </main>
+
+    </div></CommandCenterShell>
   );
 }

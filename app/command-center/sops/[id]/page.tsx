@@ -1,7 +1,7 @@
+import { CommandCenterShell } from "../../_components/CommandCenterShell";
+import shellTheme from "../../command-center.module.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteHeader } from "../../../../components/SiteHeader";
-import { SiteFooter } from "../../../../components/SiteFooter";
 import { createSupabaseServerClient } from "../../../../lib/supabase/server";
 
 export const metadata: Metadata = { title: "SOP Detail | Hands Gifted Command Center", robots: { index: false, follow: false } };
@@ -53,7 +53,7 @@ export default async function SopDetailPage({ params }: { params: Promise<{ id: 
   const rules = Array.isArray(ages.rules) ? ages.rules.filter((item): item is string => typeof item === "string") : [];
   const ageLabels: Array<[string, string]> = [["elementary", "Elementary"], ["older_child", "Older child"], ["teen", "Teen"]];
 
-  return <main><SiteHeader/>
+  return <CommandCenterShell active="area" areaBack="/command-center/areas/home"><div className={shellTheme.legacy}>
     <section className="inner-hero"><span>PRIVATE · {zoneName.toUpperCase()}</span><h1>{sop?.title ?? "SOP"}</h1><p>Current live procedure from the Hands Gifted family operating system.</p><div className="hero-actions"><a className="button gold" href="/command-center/sops">Back to SOP Resource Center</a><a className="button" href="/family/academy/resources">Academy Resource View</a></div></section>
     <section className="section">
       {state !== "ready" ? <div className="access-note"><strong>{state === "signed_out" ? "AUTH REQUIRED" : state === "denied" ? "ACCESS DENIED" : "PARTIAL — Supabase runtime unavailable"}</strong></div> : <>
@@ -74,5 +74,5 @@ export default async function SopDetailPage({ params }: { params: Promise<{ id: 
         <div className="section-heading left" style={{marginTop:48}}><span>Age-adapted Academy guidance</span><h2>Same standard, appropriate responsibility.</h2></div>
         <div className="detail-grid" style={{marginTop:24}}>{ageLabels.map(([key,label])=>{const value=ages[key];return typeof value === "string" ? <article key={key}><span>{label}</span><h3>{value}</h3></article> : null;})}</div>
       </>}
-    </section><SiteFooter/></main>;
+    </section></div></CommandCenterShell>;
 }

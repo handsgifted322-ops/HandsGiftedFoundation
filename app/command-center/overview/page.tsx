@@ -1,6 +1,6 @@
+import { CommandCenterShell } from "../_components/CommandCenterShell";
+import shellTheme from "../command-center.module.css";
 import type { Metadata } from "next";
-import { SiteHeader } from "../../../components/SiteHeader";
-import { SiteFooter } from "../../../components/SiteFooter";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 
 export const metadata: Metadata = { title: "Command Center Overview | Hands Gifted", robots: { index:false, follow:false } };
@@ -33,8 +33,8 @@ export default async function OverviewPage(){
       }
     }
   } catch { state="config"; }
-  return <main><SiteHeader/><section className="inner-hero"><span>Private · Parent / Operator</span><h1>Command Center Overview</h1><p>One control plane for Foundation publishing, Family Academy, household operations, resources, projects, funding, events, and system verification.</p></section><section className="section">
+  return <CommandCenterShell active="area" areaBack="/command-center/areas/household"><div className={shellTheme.legacy}><section className="inner-hero"><span>Private · Parent / Operator</span><h1>Command Center Overview</h1><p>One control plane for Foundation publishing, Family Academy, household operations, resources, projects, funding, events, and system verification.</p></section><section className="section">
     {state!=="ready"?<div className="access-note"><strong>{state==="signed_out"?"AUTH REQUIRED":state==="denied"?"ACCESS DENIED":"PARTIAL — Supabase runtime unavailable"}</strong></div>:
     <><div className="section-heading left no-margin"><span>Live operational map</span><h2>What exists right now</h2><p>These totals are read from the current production Supabase organization. A zero means no durable records are currently visible to this authorized account; it does not get presented as completed work.</p></div><div className="detail-grid" style={{marginTop:32}}>{metrics.map(x=><article key={x.table}><span>{x.label}</span><h3>{counts[x.table]??0}</h3><p>{x.description}</p><a className="button" href={x.href}>Open module</a></article>)}</div></>}
-  </section><SiteFooter/></main>
+  </section></div></CommandCenterShell>
 }

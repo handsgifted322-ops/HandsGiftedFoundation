@@ -1,6 +1,6 @@
+import { CommandCenterShell } from "../_components/CommandCenterShell";
+import shellTheme from "../command-center.module.css";
 import type { Metadata } from "next";
-import { SiteHeader } from "../../../components/SiteHeader";
-import { SiteFooter } from "../../../components/SiteFooter";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -74,8 +74,8 @@ export default async function SopResourceCenterPage() {
   const safetyReady = sops.filter((sop) => Boolean(sop.safety_notes)).length;
 
   return (
-    <main>
-      <SiteHeader />
+    <CommandCenterShell active="area" areaBack="/command-center/areas/home"><div className={shellTheme.legacy}>
+
       <section className="inner-hero">
         <span>PRIVATE · COMMAND CENTER RESOURCE</span>
         <h1>SOP Resource Center</h1>
@@ -152,7 +152,7 @@ export default async function SopResourceCenterPage() {
           </>
         )}
       </section>
-      <SiteFooter />
-    </main>
+
+    </div></CommandCenterShell>
   );
 }

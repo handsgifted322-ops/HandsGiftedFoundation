@@ -1,6 +1,6 @@
+import { CommandCenterShell } from "../_components/CommandCenterShell";
+import shellTheme from "../command-center.module.css";
 import type { Metadata } from "next";
-import { SiteHeader } from "../../../components/SiteHeader";
-import { SiteFooter } from "../../../components/SiteFooter";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 import { createHouseholdAssignment } from "./actions";
 
@@ -30,8 +30,8 @@ export default async function AssignmentsPage(){
   }catch{state="config"}
   const memberById=new Map(members.map(m=>[m.id,m.display_name]));
 
-  return <main><SiteHeader/><section className="inner-hero"><span>Command Center · Parent Action</span><h1>Assign a Task</h1><p>Create a real household assignment for a child. It saves to Supabase and then appears in the parent queue.</p></section><section className="section">
+  return <CommandCenterShell active="area" areaBack="/command-center/areas/children"><div className={shellTheme.legacy}><section className="inner-hero"><span>Command Center · Parent Action</span><h1>Assign a Task</h1><p>Create a real household assignment for a child. It saves to Supabase and then appears in the parent queue.</p></section><section className="section">
     {state!=="ready"?<div className="access-note"><strong>{state==="signed_out"?"AUTH REQUIRED":state==="denied"?"ACCESS DENIED":"PARTIAL — Supabase runtime unavailable"}</strong></div>:
     <><div className="detail-grid"><article><h3>New assignment</h3><form action={createHouseholdAssignment} className="form-stack"><label>Assign to<select name="member_id" required defaultValue=""><option value="" disabled>Select a child</option>{members.filter(m=>m.household_role==="child").map(m=><option key={m.id} value={m.id}>{m.display_name}</option>)}</select></label><label>Task title<input name="title" required placeholder="Example: Kitchen Reset"/></label><label>Type<select name="assignment_type" defaultValue="chore"><option value="chore">Chore</option><option value="routine">Routine</option><option value="school">School</option><option value="sabbath">Sabbath</option><option value="kitchen">Kitchen</option><option value="laundry">Laundry</option><option value="goal">Goal</option><option value="appointment">Appointment</option><option value="other">Other</option></select></label><label>Date<input type="date" name="assignment_date" required/></label><label>Instructions<textarea name="instructions" rows={5} placeholder="What should they do?"/></label><label>Notes / Scripture<textarea name="notes" rows={3}/></label><button className="button gold" type="submit">Assign Task</button></form></article><article><span>HOW IT WORKS</span><h3>Parent creates → child receives → parent checks</h3><p>New assignments begin as not started and not checked. Children should not be able to mark their own work as Pass or Redo; that remains a parent review decision.</p></article></div><div className="section-heading left" style={{marginTop:48}}><span>Recent assignments</span><h2>Durable readback</h2></div><div className="detail-grid">{assignments.map(a=><article key={a.id}><span>{a.assignment_type}</span><h3>{a.title}</h3><p><strong>{memberById.get(a.member_id)??"Household member"}</strong> · {a.assignment_date}</p><p>Status: {a.status.replaceAll("_"," ")} · Parent check: {a.parent_check_status.replaceAll("_"," ")}</p></article>)}</div></>}
-  </section><SiteFooter/></main>
+  </section></div></CommandCenterShell>
 }
