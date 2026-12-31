@@ -1,3 +1,4 @@
+import { mission } from "../../../lib/mission";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
@@ -107,6 +108,8 @@ export default async function MyDayDashboard(){
           <div className={styles.welcomeMain}><h1>My Day</h1><p>Your Command Center organizes the work. This dashboard shows what you need to know, decide, or do next.</p></div>
           <div className={styles.affirmation}><span>{dateLabel}</span><p>Stay organized. Stay on target. Keep the next action clear.</p></div>
         </section>
+
+        <section className={styles.widgets} aria-label="Hands Gifted mission"><article className={styles.widget}><div className={styles.widgetHead}><strong>Hands Gifted mission</strong><Link href="/about">Mission</Link></div><div className={styles.empty}>{mission.foundation}<br/>{mission.outreach}</div></article><article className={styles.widget}><div className={styles.widgetHead}><strong>Fruit of the Spirit</strong><Link href="/bible-faith#fruit-of-the-spirit">Study</Link></div><div className={styles.empty}>{mission.fruit.join(" · ")}<br/>{mission.reference}<br/>Before approving a program, design or collaboration, check it against the founder's stated mission and scriptures. Ask before assuming unclear intent.</div></article></section>
 
         <section className={styles.attention}>
           <div className={styles.sectionHead}><div className={styles.sectionTitle}><strong>♛ What Needs My Attention</strong><span>Highest-value work surfaced from protected Command Center records.</span></div><Link className={styles.sectionLink} href="/command-center/projects">Open work →</Link></div>
