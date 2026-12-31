@@ -1,3 +1,4 @@
+import { mission } from "../../lib/mission";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 
@@ -27,6 +28,7 @@ export default function AboutPage(){
           <h2>Information should lead somewhere useful.</h2>
           <p>A visitor may arrive because a child needs school support, a family needs a trustworthy resource, someone wants to learn a practical skill, or a customer wants a Hands Gifted service. The website is designed so one need can lead into learning, scripture, skill development, family support, products, or services without exposing private family life.</p>
         </article>
+        <article className="public-page-card public-page-wide"><h2>Our mission and outreach</h2><p>{mission.foundation}</p><p>{mission.outreach}</p><p>{mission.restoration}</p><div className="public-page-actions"><a className="button gold" href="/women#restoration">Women's resources in development</a><a className="button" href="/bible-faith#fruit-of-the-spirit">Our conduct standard</a></div></article>
         {principles.map(([title,body])=><article className="public-page-card" key={title}><h3>{title}</h3><p>{body}</p></article>)}
         <article className="public-page-card public-page-wide">
           <span className="status-label">Hands Gifted Skills</span>
