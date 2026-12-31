@@ -1,3 +1,4 @@
+import { mission } from "../lib/mission";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 
@@ -19,6 +20,8 @@ const resources=[
 export default function Home(){
  return <main className="hg-clean-home"><SiteHeader/>
   <section id="start-here" className="hg-art hg-hero-art" aria-label="Hands Gifted — Discover the Gift. Build the Skill." />
+
+  <section className="hg-path-callout" aria-label="Our mission"><h2>Faith, family and service</h2><p>{mission.outreach}</p><p>{mission.conduct} — {mission.reference}</p><a className="hg-women-primary" href="/about">Our mission</a> <a className="hg-women-primary" href="/bible-faith#fruit-of-the-spirit">Study the Fruit of the Spirit</a></section>
 
   <section id="explore" className="hg-clean-audiences" aria-label="Explore Hands Gifted">
    {audiences.map(([id,label,file])=><a key={id} id={id} href={id==="women"?"/women":id==="children"?"/children":id==="family"?"/family-home":"/bible-faith"} aria-label={"Explore "+label} className="hg-art hg-audience-art" style={{backgroundImage:`url('/images/hands-gifted/${file}')`}} />)}
