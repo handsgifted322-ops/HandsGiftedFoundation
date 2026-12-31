@@ -1,3 +1,4 @@
+import { mission } from "../../lib/mission";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 const paths=[
@@ -11,4 +12,5 @@ const paths=[
 export default function Page(){return <main className="hg-clean-home"><SiteHeader/>
  <section className="hg-path-hero hg-faith-path"><div><span className="hg-kicker">Bible &amp; Faith</span><h1>A biblical foundation for everyday life.</h1><p>Study scripture by subject, understand the principle, and consider how it connects with practical life.</p></div><div className="hg-path-image"/></section>
  <section className="hg-path-body"><div className="hg-clean-heading"><h2>Choose a study area</h2><span>Scripture. Principle. Application.</span></div><div className="hg-women-grid">{paths.map(([t,d,a])=><section className="hg-women-card" key={t}><h3>{t}</h3><p>{d}</p><strong>{a}</strong></section>)}</div></section>
+ <section id="fruit-of-the-spirit" className="hg-path-body"><div className="hg-clean-heading"><h2>Fruit of the Spirit</h2><span>{mission.reference}</span></div><p>{mission.conduct}</p><div className="hg-women-grid">{mission.fruit.map(fruit=><article className="hg-women-card" key={fruit}><h3>{fruit}</h3></article>)}</div></section>
  <section className="hg-path-callout"><h2>Read the scripture. Understand the principle. Apply it carefully.</h2><p>Hands Gifted connects biblical learning with practical development without replacing personal study.</p></section><SiteFooter/></main>}
