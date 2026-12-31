@@ -1,3 +1,4 @@
+import { mission } from "../../lib/mission";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 
@@ -32,6 +33,8 @@ export default function WomenPage(){
    <div className="hg-start-options">{starts.map(([label,href])=><a href={href} key={label}>{label}</a>)}</div>
    <div className="hg-start-example"><strong>Need help with your home?</strong><p>Begin with one useful action: a 15-minute reset, a simple household checklist, meal planning, a weekly routine, or one home-care skill.</p><a href="/family-home">Go to Family &amp; Home →</a></div>
   </section>
+
+  <section id="restoration" className="hg-women-start"><div className="hg-clean-heading"><h2>Restoration and family connection</h2><span>Resources in development</span></div><p className="hg-women-intro">Your past does not erase your worth or your gifts.</p><p>{mission.restoration}</p><p>Hands Gifted is developing educational and practical support resources; these are not a substitute for professional care or emergency services.</p><a className="hg-women-primary" href="/bible-faith#fruit-of-the-spirit">Explore the Fruit of the Spirit</a></section>
 
   <section id="develop" className="hg-women-develop">
    <div><span className="hg-kicker">Develop My Gifts</span><h2>Notice it. Learn it. Practice it. Build the skill.</h2><p>Start with an interest or ability you already have—or something you have always wanted to learn. Choose one skill, find a beginner resource, practice it, and keep building from there.</p></div>
